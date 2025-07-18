@@ -1,35 +1,79 @@
-import React, { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Component} from 'react';
+import {nanoid} from 'nanoid';
+import './App.css';
+import WatchList from './components/WatchList/WatchList';
+import WatchForm from './components/WatchForm/WatchForm';
 
-function App() {
-  const [count, setCount] = useState(0)
+class App extends Component {
 
-  return (
+  state = { 
+    movies: [
+  {
+    id:1,
+    title: 'Movie 1',
+    isDone: false,
+  },
+    {
+    id:2,
+    title: 'Movie 2',
+    isDone: false,
+  },
+    {
+    id:3,
+    title: 'Movie 3',
+    isDone: false,
+  },
+    {
+    id:4,
+    title: 'Movie 4',
+    isDone: false,
+  }
+]
+  }
+
+  toggleToWatch = (id) => {
+    this.setState({
+      movies: this.state.movies.map((movie) => {
+        if(movie.id !== id){
+          return movie;
+        }
+        return {...movie, isDone: !movie.isDone};
+      })
+    })
+    this.saveMovies();
+}
+
+  addMovie = (movie) => {
+    movie.id = nanoid();
+    this.setState({
+      movies: [...this.state.movies, movie]
+    })
+    this.saveMovies();
+  }
+
+  deleteMovie = (id) => {
+    this.setState({
+      movies: [...this.state.movies.filter((movie) => movie.id !== id)],
+    })
+    this.saveMovies();
+  }
+
+  saveMovies = () => {
+    localStorage.setItem('movies', JSON.stringify(this.state.movies))
+  }
+  render(){
+    return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <WatchList 
+      movies={this.state.movies}
+      onToggle = {this.toggleToWatch}
+      onDelete = {this.deleteMovie}
+    />
+    <WatchForm 
+    onSubmit = {this.addMovie}/>
     </>
-  )
+    )
+  }
 }
 
 export default App

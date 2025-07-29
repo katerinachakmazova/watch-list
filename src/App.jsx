@@ -1,79 +1,85 @@
-import { Component} from 'react';
-import {nanoid} from 'nanoid';
+import { useEffect, useState } from 'react';
+import { nanoid } from 'nanoid';
 import './App.css';
+import RingLoader from 'react-spinners/RingLoader';
+// import Mouse from './components/Mouse';
+// import Cat from './components/Cat';
 import WatchList from './components/WatchList/WatchList';
 import WatchForm from './components/WatchForm/WatchForm';
 
-class App extends Component {
+function App() {
+  const [arrMovies, setArrMovies] = useState([]);
 
-  state = { 
-    movies: [
-  {
-    id:1,
-    title: 'Movie 1',
-    isDone: false,
-  },
-    {
-    id:2,
-    title: 'Movie 2',
-    isDone: false,
-  },
-    {
-    id:3,
-    title: 'Movie 3',
-    isDone: false,
-  },
-    {
-    id:4,
-    title: 'Movie 4',
-    isDone: false,
+  useEffect(getFromStorage, []);
+
+  function getFromStorage() {
+    const movies = JSON.parse(localStorage.getItem('movies'));
+    if (!movies) {
+      setArrMovies([]);
+    } else {
+      setArrMovies(movies);
+    }
   }
-]
+  //   componentDidMount() {
+  //   const movies = JSON.parse(localStorage.getItem('movies'))
+  //   if(!movies){
+  //     this.setState({
+  //       movies: [],
+  //     })
+  //   }
+  //   else{
+  //     this.setState({
+  //       movies: [...movies]
+  //     })
+  //   }
+
+  // }
+
+  function toggleToWatch(id) {
+    const movies = arrMovies.map((movie) => {
+      if (movie.id !== id) {
+        return movie;
+      }
+      return { ...movie, isDone: !movie.isDone };
+    });
+    setArrMovies(movies);
+    saveMovies(movies);
   }
 
-  toggleToWatch = (id) => {
-    this.setState({
-      movies: this.state.movies.map((movie) => {
-        if(movie.id !== id){
-          return movie;
-        }
-        return {...movie, isDone: !movie.isDone};
-      })
-    })
-    this.saveMovies();
-}
-
-  addMovie = (movie) => {
+  const addMovie = (movie) => {
     movie.id = nanoid();
-    this.setState({
-      movies: [...this.state.movies, movie]
-    })
-    this.saveMovies();
-  }
+    const movies = [...arrMovies, movie];
+    setArrMovies(movies);
+    saveMovies(movies);
+  };
 
-  deleteMovie = (id) => {
-    this.setState({
-      movies: [...this.state.movies.filter((movie) => movie.id !== id)],
-    })
-    this.saveMovies();
-  }
+  const deleteMovie = (id) => {
+    const movies = arrMovies.filter((movie) => movie.id !== id);
+    setArrMovies(movies);
+    saveMovies(movies);
+  };
 
-  saveMovies = () => {
-    localStorage.setItem('movies', JSON.stringify(this.state.movies))
-  }
-  render(){
-    return (
+  const saveMovies = (movies) => {
+    localStorage.setItem('movies', JSON.stringify(movies));
+  };
+
+  // componentDidUpdate() {
+  //   console.log(`component was updated`)
+  // }
+
+  return (
     <>
-    <WatchList 
-      movies={this.state.movies}
-      onToggle = {this.toggleToWatch}
-      onDelete = {this.deleteMovie}
-    />
-    <WatchForm 
-    onSubmit = {this.addMovie}/>
+      {this.state.movies.length === 0 && (
+        <RingLoader color='#36d7b7' size='300' />
+      )}
+      <WatchList
+        movies={arrMovies}
+        onToggle={toggleToWatch}
+        onDelete={deleteMovie}
+      />
+      <WatchForm onSubmit={addMovie} />
     </>
-    )
-  }
+  );
 }
 
-export default App
+export default App;

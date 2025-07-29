@@ -4,12 +4,12 @@ export class WatchForm extends Component {
 
   state = {
     movieTitle: '',
-
+    director: '',
   }
 
   onInputChange = (event) => {
     this.setState({
-      movieTitle: event.target.value,
+      [event.target.name]: event.target.value,
     })
   }
 
@@ -18,7 +18,12 @@ export class WatchForm extends Component {
     this.props.onSubmit({
       title: this.state.movieTitle,
       isDone: false,
+      director: this.state.director
     });
+    this.setState({
+      movieTitle: '',
+      director: '',
+    })
 
   }
   render() {
@@ -29,7 +34,14 @@ export class WatchForm extends Component {
       >
         <input 
         type="text" 
+        name = 'movieTitle'
         value = {this.state.movieTitle}
+        onChange={this.onInputChange}
+        />
+        <input 
+        type="text" 
+        name = 'director'
+        value = {this.state.director}
         onChange={this.onInputChange}
         />
         <button className='btn'>Add</button>

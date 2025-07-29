@@ -2,7 +2,18 @@ import { Component } from 'react'
 import WatchItem from '../WatchItem/WatchItem'
 
 export class WatchList extends Component {
+  state = {
+    count: 0,
+  }
+  static getDerivedStateFromProps(props,state){
+    if(props.movies.length !== state.count){
+      return {
+      count: props.movies.length,
+    }
+    }
+  }
   render() {
+    console.log(this.state.count)
     return (
       <>
        {

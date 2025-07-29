@@ -2,6 +2,14 @@ import { Component } from 'react'
 import './WatchItem.css'
 export class WatchItem extends Component {
   
+  // componentDidMount() {
+  //   this.idInter = setInterval(() => { console.log(`${Date.now()}`)}, 5000)
+  // }
+  // componentWillUnmount() {
+  //   console.log('clear interval')
+  //   clearInterval(this.idInter)
+  // }
+
   onMovieDelete = (event) => {
     event.stopPropagation();
     this.props.onDelete(this.props.movie.id)

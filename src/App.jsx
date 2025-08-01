@@ -69,8 +69,8 @@ function App() {
 
   return (
     <>
-      {this.state.movies.length === 0 && (
-        <RingLoader color='#36d7b7' size='300' />
+      {arrMovies.length === 0 && (
+        <RingLoader color='#36d7b7' size='300px' />
       )}
       <WatchList
         movies={arrMovies}

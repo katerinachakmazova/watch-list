@@ -1,34 +1,35 @@
-import { Component } from 'react'
-import WatchItem from '../WatchItem/WatchItem'
+// import { Component } from 'react'
+// import { useState } from 'react'
+import PropTypes from 'prop-types';
+import WatchItem from '../WatchItem/WatchItem';
 
-export class WatchList extends Component {
-  state = {
-    count: 0,
-  }
-  static getDerivedStateFromProps(props,state){
-    if(props.movies.length !== state.count){
-      return {
-      count: props.movies.length,
-    }
-    }
-  }
-  render() {
-    console.log(this.state.count)
-    return (
-      <>
-       {
-        this.props.movies.map((movie) => { return (
-          <WatchItem 
-          key={movie.id}
-          movie = {movie}
-          onToggle = {this.props.onToggle}
-          onDelete = {this.props.onDelete}
+function WatchList({ movies, onToggle, onDelete }) {
+  // const [count, setCount] = useState(0);
+  //   setCount(() => count !== movies.length ? movies.length : count);
+  // console.log(count)
+  return (
+    <>
+      {movies.map((movie) => {
+        return (
+          <WatchItem
+            key={movie.id}
+            movie={movie}
+            onToggle={onToggle}
+            onDelete={onDelete}
           />
-        )})
-       }
-      </>
-    )
-  }
+        );
+      })}
+      {string}
+    </>
+  );
 }
+WatchList.propTypes = {
+  movies: PropTypes.array,
+  onToggle: PropTypes.func.isRequired,
+  onDelete: PropTypes.func.isRequired,
+};
 
-export default WatchList
+WatchList.defaultProps = {
+  string: 'Hello'
+}
+export default WatchList;

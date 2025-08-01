@@ -1,35 +1,34 @@
-import { Component } from 'react'
-import './WatchItem.css'
-export class WatchItem extends Component {
-  
-  // componentDidMount() {
-  //   this.idInter = setInterval(() => { console.log(`${Date.now()}`)}, 5000)
-  // }
-  // componentWillUnmount() {
-  //   console.log('clear interval')
-  //   clearInterval(this.idInter)
-  // }
+import { Component } from 'react';
+import './WatchItem.css';
 
-  onMovieDelete = (event) => {
+  const divStyles = {
+    color: 'red',
+  }
+
+  function toggleBackground (movie) {
+    return {
+      ...divStyles,
+      backgroundColor: movie.isDone ? 'blue' : 'yellow'
+    }
+  }
+export const WatchItem = ({ movie, onToggle, onDelete }) => {
+  const { id, title, isDone } = movie;
+  const onMovieDelete = (event) => {
     event.stopPropagation();
-    this.props.onDelete(this.props.movie.id)
-  }
-  render() {
-    const {id, title, isDone} = this.props.movie;
-    const {onToggle} = this.props;
-    return (
-      <div 
-        className={'watch-item '+ (isDone ? 'done' : '') }
-        onClick = {() => onToggle(id)}
-        >
-        <p className='content'>{title}</p>
-        <span 
-          className='delete-btn'
-          onClick = {this.onMovieDelete}
-        >X</span>
-      </div>
-    )
-  }
-}
+    onDelete(id);
+  };
+  return (
+    <div
+      className='watch-item'
+      style={toggleBackground(movie)}
+      onClick={() => onToggle(id)}
+    >
+      <p className='content'>{title}</p>
+      <span className='delete-btn' onClick={onMovieDelete}>
+        X
+      </span>
+    </div>
+  );
+};
 
-export default WatchItem
+export default WatchItem;
